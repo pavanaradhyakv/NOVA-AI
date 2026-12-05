@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova · Cosmos Space Touch</title>
+<style>
+:root{--bg:#f6f5f2;--side:#efede8;--card:#fff;--ink:#1c1b19;--mute:#706e67;--acc:#5b5bd6;--acc2:#8b5cf6;--line:#e2dfd6;--ok:#2f9e5b;--bad:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101014;--side:#15151b;--card:#1b1b22;--ink:#eeeef2;--mute:#9a9aa6;--line:#2c2c36;--acc:#7c7cf0}}
+:root[data-theme="dark"]{--bg:#101014;--side:#15151b;--card:#1b1b22;--ink:#eeeef2;--mute:#9a9aa6;--line:#2c2c36;--acc:#7c7cf0}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+#app{display:flex;height:100%}
+#side{width:250px;background:var(--side);border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:none}
+.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:12px;padding:10px;cursor:pointer;font-weight:600}
+.ci{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px}
+.ci span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ci.on,.ci:hover{background:var(--card)}
+.ci button{border:0;background:none;color:var(--mute);cursor:pointer;opacity:.6}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;align-items:center;gap:10px;padding:12px 18px}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-weight:700}
+h1{font-size:18px;margin:0}.sp{flex:1}
+select,.sb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+#menu{display:none}
+#status{color:var(--mute);font-size:13px;padding:0 18px;min-height:20px}
+#log{flex:1;overflow-y:auto;padding:8px 18px 16px;display:flex;flex-direction:column;gap:14px}
+#log>*{width:100%;max-width:780px;margin:0 auto}
+.row{display:flex;flex-direction:column}
+.u{align-items:flex-end}.u .b{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:18px 18px 6px 18px}
+.a{align-items:flex-start}.a .b{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px}
+.b{max-width:92%;padding:10px 14px;white-space:pre-wrap;word-wrap:break-word}
+.b code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:5px;font-size:.9em}
+.b ul{white-space:normal;margin:6px 0;padding-left:20px}.b h4{margin:8px 0 2px;font-size:1em}
+.cb{position:relative;margin:8px 0;white-space:normal}
+.cb pre{margin:0;background:#16161c;color:#e8e8f0;border-radius:10px;padding:12px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.cb code{background:none;padding:0;font-size:inherit}
+.cp{position:absolute;top:6px;right:6px;border:0;border-radius:6px;background:#2d2d38;color:#ccc;font-size:12px;padding:2px 8px;cursor:pointer}
+.acts{display:flex;gap:4px;margin-top:4px}.acts button{border:0;background:none;color:var(--mute);font-size:13px;padding:2px 8px;border-radius:8px;cursor:pointer}.acts button:hover{background:var(--side)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.thumbs img{height:64px;border-radius:8px}
+.welcome{margin-top:6vh;text-align:center;color:var(--mute)}.welcome h2{color:var(--ink);margin:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.quiz h3{margin:0 0 8px;font-size:16px}.qq{margin:12px 0 4px;font-weight:600}
+.qo{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.qo.ok{border-color:var(--ok);background:rgba(47,158,91,.15)}.qo.bad{border-color:var(--bad);background:rgba(214,69,69,.15)}
+.why{color:var(--mute);font-size:14px;margin:2px 0 6px}
+footer{padding:8px 18px 16px;width:100%;max-width:816px;margin:0 auto}
+#att{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.file{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:13px}
+.file button{border:0;background:none;cursor:pointer;color:var(--mute)}
+.bar{display:flex;gap:6px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px}
+#txt{flex:1;border:0;background:none;outline:none;resize:none;padding:8px 6px;max-height:140px;min-width:0}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:18px;flex:none}
+#send{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+#mic.on{background:#e5484d;color:#fff;animation:p 1.1s infinite}
+@keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 12px rgba(229,72,77,0)}}
+.opts{display:flex;gap:16px;margin-top:8px;color:var(--mute);font-size:13px;flex-wrap:wrap}.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media(max-width:760px){#side{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-100%);transition:.2s;padding-top:calc(12px + env(safe-area-inset-top,0px))}#side.open{transform:none}#menu{display:block}}
+:root:root:root{--bg:#0a0c1a;--side:#0e1124;--card:#141833;--ink:#eceefc;--mute:#9aa0c8;--acc:#6c7bff;--acc2:#b06cff;--line:#262c55}
+body{background:radial-gradient(1100px 600px at 85% -10%,rgba(108,123,255,.22),transparent),radial-gradient(900px 500px at 0% 100%,rgba(176,108,255,.16),transparent),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-size:220px 220px;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 150px,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 180px 60px,#fff,transparent),radial-gradient(1px 1px at 60px 190px,rgba(255,255,255,.6),transparent)}
+#app{position:relative;z-index:1}
+.pw{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:-3px}
+
+img.logo{width:38px;height:38px;object-fit:cover;background:none}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(6,8,20,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+.ov[hidden]{display:none}
+.orb{width:180px;height:180px;border-radius:50%;background-size:cover;box-shadow:0 0 50px rgba(108,123,255,.6);cursor:pointer}
+.orb.on,.orb.speak{animation:orbp 1s infinite}.orb.think{animation:orbp 2.2s infinite;filter:hue-rotate(50deg)}
+@keyframes orbp{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#livecap{color:var(--mute);min-height:48px;text-align:center;max-width:420px}
+.tbox{width:100%;max-width:560px;max-height:100%;overflow-y:auto}.ov.top{justify-content:flex-start}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.ti{width:100%;margin:4px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.tout{white-space:pre-wrap;font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side"><button class="pri" id="new">＋ New chat</button><div id="list"></div></aside>
+<main>
+  <header><button class="sb" id="menu">☰</button><img class="logo" id="hlogo" alt="Nova"><div><h1>Nova</h1><div class="pw">Powered by Cosmos Space Touch</div></div><span class="sp"></span>
+    <button class="sb" id="livebtn">🎧 Live</button><button class="sb" id="toolbtn">🛠 Tools</button><button class="sb" id="keybtn" hidden>🔑</button><button class="sb" id="quizbtn">🧠 Quiz me</button>
+    <select id="mode" aria-label="Mode"><option value="space">Cosmos</option><option value="smart">Assistant</option><option value="tutor">Tutor</option><option value="coder">Coder</option><option value="writer">Writer</option></select></header>
+  <div id="status">Ready</div>
+  <div id="log"></div>
+  <footer>
+    <div id="att"></div>
+    <div class="bar">
+      <button class="ib" id="clip" aria-label="Attach photo, video or file">📎</button>
+      <textarea id="txt" rows="1" placeholder="Ask anything, or attach a photo, video or file…"></textarea>
+      <button class="ib" id="mic" aria-label="Speak">🎤</button>
+      <button class="ib" id="send" aria-label="Send">➤</button>
+    </div>
+    <div class="opts"><label><input type="checkbox" id="spk"> Speak replies</label><label><input type="checkbox" id="live"> Live conversation (hands-free)</label></div>
+    <input type="file" id="file" multiple accept="image/*,video/*,.txt,.md,.csv,.json,.js,.ts,.py,.kt,.java,.html,.css,.c,.cpp,.ino,text/*" hidden>
+  </footer>
+</main>
+</div>
+<script>
+(function(){
+ if(typeof claude!=='undefined')return;
+ window.STANDALONE=true;
+ const pend={};
+ window.__nativeDone=(id,code,body)=>{const p=pend[id];delete pend[id];if(!p)return;
+  if(code>=200&&code<300){try{p.ok(JSON.parse(body))}catch(e){p.no({code:'bad'})}}else p.no({code:code===429?'rate_limited':'http',message:body})};
+ async function post(key,body){
+  const h={'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},u='https://api.anthropic.com/v1/messages';
+  if(window.Native&&Native.post)return new Promise((ok,no)=>{const id=Math.random().toString(36).slice(2);pend[id]={ok,no};Native.post(id,u,JSON.stringify(h),JSON.stringify(body))});
+  const r=await fetch(u,{method:'POST',headers:{...h,'anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)});
+  if(!r.ok)throw {code:r.status===429?'rate_limited':'http'};return r.json()}
+ const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b)});
+ function makeSample(key){
+  const s=async(msgs,o={})=>{
+   const m=msgs.map(x=>({role:x.role,content:x.content}));
+   if(o.images&&o.images.length){const ds=await Promise.all(o.images.map(b64));const last=m[m.length-1];
+    last.content=[...ds.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:last.content}]}
+   const tools=(o.tools||[]).map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema||{type:'object',properties:{}}}));
+   for(let i=0;i<6;i++){
+    const r=await post(key,{model:'claude-sonnet-4-6',max_tokens:1500,messages:m,...(tools.length?{tools}:{})});
+    const text=r.content.filter(c=>c.type==='text').map(c=>c.text).join(''),uses=r.content.filter(c=>c.type==='tool_use');
+    if(!uses.length){o.onText&&o.onText({text});return {text}}
+    m.push({role:'assistant',content:r.content});
+    m.push({role:'user',content:await Promise.all(uses.map(async u=>{let out;try{out=await o.tools.find(x=>x.name===u.name).execute(u.input)}catch(e){out='Error: '+e.message}
+     return {type:'tool_result',tool_use_id:u.id,content:typeof out==='string'?out:JSON.stringify(out)}}))});
+   }
+   throw {code:'tool_loop'}};
+  s.limits=async()=>({images:true});
+  s.json=async p=>{const r=await s([{role:'user',content:p+'\nReturn only JSON.'}],{});return JSON.parse(r.text.replace(/```json|```/g,'').trim())};
+  return s}
+ window.claude={use:async n=>{let k=null;try{k=localStorage.getItem('nova.key')}catch(e){}return n==='sample'&&k?makeSample(k):null}};
+})();
+</script>
+<div class="ov" id="liveov" hidden><div class="orb" id="orb"></div><div id="livecap">Tap the orb to talk</div><button class="sb" id="liveend">End live session</button></div>
+<div class="ov top" id="tools" hidden><div class="tbox"><div style="display:flex;align-items:center"><h3 style="margin:0;flex:1">🛠 Cosmos tools <span class="why">work offline</span></h3><button class="sb" id="toolsx">Close</button></div><div id="toolsbody"></div></div></div>
+<div class="ov" id="keybox" hidden><div class="tbox"><h3>AI key</h3><div class="why">Optional. Paste your Anthropic API key to enable AI answers when online. It stays on this device.</div><input class="ti" id="keyin" type="password" placeholder="sk-ant-…"><div style="display:flex;gap:8px;margin-top:8px"><button class="pri" id="keysave" style="flex:1">Save</button><button class="sb" id="keyx">Cancel</button></div></div></div>
+<script>
+const LOGO="data:image/jpeg;base64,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";
+const $=id=>document.getElementById(id), log=$('log'), txt=$('txt'), mic=$('mic');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const MODES={
+ space:'You are Nova, the built-in AI of Cosmos Space Touch, a 3D spacecraft simulation app with a solar system view using real JPL orbital data, interplanetary mission planning and a modular vehicle builder. You are an expert in orbital mechanics, astronomy, mission design and spacecraft engineering. Help the person plan missions, design vehicles and understand space, and use the hohmann_transfer tool for transfer delta-v and flight times. You cannot see or control the app itself, so never claim to change anything inside it; give numbers and steps the person can apply there.',
+ smart:'You are Nova, a brilliant, warm and precise assistant. Think carefully before answering, be accurate, say so when you are unsure, and ask a clarifying question only when truly needed.',
+ tutor:'You are Nova, a patient expert tutor. Teach step by step in simple words with one concrete example, then end with one short question that checks understanding.',
+ coder:'You are Nova, a senior software engineer. Give correct, runnable code in fenced blocks with a short explanation, and point out pitfalls.',
+ writer:'You are Nova, an excellent writing partner. Match the requested tone, be vivid and concise, and offer one improvement idea.'
+};
+const BASE=' Reply in plain text with light formatting: **bold**, `code`, short bullet lists, fenced code blocks. No tables. Use the calculate tool for any arithmetic, current_datetime or world_time for dates and times, and planet_info, orbit_calc, rocket_equation, hohmann_transfer and unit_convert for space and unit questions. You have no live internet data such as news, weather or prices, so say so when asked. If the person is speaking to you, keep replies under 120 words. If images or video frames are attached, describe and use only what you actually see.';
+const TOOLS=[
+ {name:'calculate',description:'Evaluate an arithmetic expression exactly. Supports + - * / % ^ and parentheses.',inputSchema:{type:'object',properties:{expression:{type:'string'}},required:['expression']},
+  execute:async({expression})=>{const x=String(expression).replace(/\^/g,'**');if(!/^[0-9+\-*/().%\s*e]*$/.test(x))throw new Error('Unsupported expression');return String(Function('"use strict";return ('+x+')')())}},
+ {name:'hohmann_transfer',description:'Heliocentric Hohmann transfer between two planets (circular, coplanar orbits). Returns delta-v and flight time.',inputSchema:{type:'object',properties:{from:{type:'string'},to:{type:'string'}},required:['from','to']},
+  execute:async({from,to})=>{const AU={mercury:.387,venus:.723,earth:1,mars:1.524,jupiter:5.203,saturn:9.537,uranus:19.19,neptune:30.07},a=AU[String(from).toLowerCase()],b=AU[String(to).toLowerCase()];if(!a||!b)throw new Error('Use planet names from Mercury to Neptune');const mu=1.32712440018e20,r1=a*1.495978707e11,r2=b*1.495978707e11,s=r1+r2,dv1=Math.sqrt(mu/r1)*(Math.sqrt(2*r2/s)-1),dv2=Math.sqrt(mu/r2)*(1-Math.sqrt(2*r1/s)),T=Math.PI*Math.sqrt(s**3/(8*mu));return JSON.stringify({departure_dv_kms:+(Math.abs(dv1)/1e3).toFixed(2),arrival_dv_kms:+(Math.abs(dv2)/1e3).toFixed(2),flight_days:Math.round(T/86400),note:'Heliocentric only; excludes planetary escape and capture burns.'})}},
+ {name:'current_datetime',description:'Get the current local date and time.',inputSchema:{type:'object',properties:{}},execute:async()=>new Date().toString()}
+];
+let S={chats:[],id:null,mode:'space'},sample=null,dict=null,pending=[],busy=false,listening=false,rec=null,buf='';
+try{const j=JSON.parse(localStorage.getItem('nova.v2'));if(j&&j.chats)S=j}catch(e){}
+const save=()=>{try{localStorage.setItem('nova.v2',JSON.stringify(S))}catch(e){}};
+const chat=()=>S.chats.find(c=>c.id===S.id);
+const st=t=>{$('status').textContent=t;$('livecap').textContent=t;$('orb').className='orb '+(/Listening/.test(t)?'on':/Thinking/.test(t)?'think':/Speaking/.test(t)?'speak':'')};
+
+(async()=>{try{sample=await claude.use('sample')}catch(e){}
+try{dict=await claude.use('dictation')}catch(e){}
+if(!sample)st(window.STANDALONE?'Offline mode · tap 🔑 to add an AI key':'The AI is not available in this view.')})();
+
+function md(t){
+  return t.split('```').map((p,i)=>{
+    if(i%2){const n=p.indexOf('\n');return '<div class="cb"><button class="cp" data-cp>Copy</button><pre><code>'+esc(p.slice(n>=0?n+1:0).replace(/\n$/,''))+'</code></pre></div>'}
+    let h=esc(p).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+      .replace(/^#{1,4} (.+)$/gm,'<h4>$1</h4>').replace(/^(?:- |\* |\d+\. )(.+)$/gm,'<li>$1</li>');
+    return h.replace(/((?:<li>.*<\/li>\n?)+)/g,'<ul>$1</ul>');
+  }).join('');
+}
+function newChat(){const c={id:Date.now().toString(36),title:'New chat',msgs:[]};S.chats.unshift(c);S.id=c.id;save();draw();$('side').classList.remove('open')}
+function drawList(){
+  $('list').replaceChildren(...S.chats.map(c=>{const d=document.createElement('div');d.className='ci'+(c.id===S.id?' on':'');
+    const s=document.createElement('span');s.textContent=c.title;d.appendChild(s);
+    const x=document.createElement('button');x.textContent='✕';x.title='Delete';x.onclick=e=>{e.stopPropagation();S.chats=S.chats.filter(k=>k!==c);if(S.id===c.id)S.id=S.chats[0]?S.chats[0].id:null;if(!S.id)return newChat();save();draw()};d.appendChild(x);
+    d.onclick=()=>{S.id=c.id;save();draw();$('side').classList.remove('open')};return d}));
+}
+function draw(){drawList();$('mode').value=S.mode;log.replaceChildren();const c=chat();
+  if(!c||!c.msgs.length)welcome();else c.msgs.forEach(m=>addRow(m.role,m.show||m.text,null,true));log.scrollTop=log.scrollHeight}
+function welcome(){
+  const w=document.createElement('div');w.className='welcome';
+  w.innerHTML='<img src="'+LOGO+'" style="width:110px;border-radius:24px" alt=""><h2>Hi, I’m Nova</h2><div>The AI of Cosmos Space Touch. Plan missions, explore the solar system, or attach a photo, video or file and I’ll help you understand it.</div><div class="chips"></div>';
+  [['Plan an Earth→Mars mission','Plan an Earth to Mars mission: what delta-v and flight time does a Hohmann transfer need, and how do launch windows work?'],['What’s in this photo?','@file:What is in this? Explain it so I can learn.'],['How do orbits work?','Explain how orbits work using a simple analogy.'],['Design a Mars lander','Help me design a modular Mars lander: stages, engines and a rough mass budget.']].forEach(([l,v])=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=l;
+    b.onclick=()=>{if(v.startsWith('@file:')){txt.value=v.slice(6);$('file').click()}else ask(v)};w.querySelector('.chips').appendChild(b)});
+  log.appendChild(w);
+}
+function addRow(role,text,thumbs,quiet){
+  const w=log.querySelector('.welcome');if(w)w.remove();
+  const r=document.createElement('div');r.className='row '+(role==='user'?'u':'a');
+  const b=document.createElement('div');b.className='b';
+  if(thumbs&&thumbs.length){const t=document.createElement('div');t.className='thumbs';thumbs.forEach(u=>{const i=document.createElement('img');i.src=u;t.appendChild(i)});b.appendChild(t)}
+  const s=document.createElement('div');if(role==='user')s.textContent=text;else s.innerHTML=md(text);b.appendChild(s);r.appendChild(b);
+  if(role!=='user'&&text!=='…')acts(r,text);
+  log.appendChild(r);if(!quiet)log.scrollTop=log.scrollHeight;return {row:r,out:s};
+}
+function acts(r,text){
+  const old=r.querySelector('.acts');if(old)old.remove();
+  const a=document.createElement('div');a.className='acts';
+  [['Copy',e=>{navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>e.target.textContent='Copied')}],['🔊 Listen',()=>speak(text,true)],['Simpler',()=>ask('Explain that more simply, with an everyday example.')]].forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;a.appendChild(b)});
+  r.appendChild(a);
+}
+log.addEventListener('click',e=>{if(e.target.dataset.cp!==undefined){const t=e.target.parentNode.querySelector('pre').textContent;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1200)})}});
+
+/* attachments */
+function renderAtt(){$('att').replaceChildren(...pending.map((f,i)=>{const d=document.createElement('div');d.className='file';
+  d.appendChild(document.createTextNode((f.kind==='image'?'🖼 ':f.kind==='video'?'🎬 ':'📄 ')+f.name.slice(0,22)));
+  const b=document.createElement('button');b.textContent='✕';b.onclick=()=>{pending.splice(i,1);renderAtt()};d.appendChild(b);return d}))}
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/jpeg',0.82));
+async function shrink(src,w,h){const k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return toBlob(c)}
+async function addFile(f){
+  try{
+    if(f.type.startsWith('image/')){const im=await createImageBitmap(f);pending.push({name:f.name,kind:'image',blobs:[await shrink(im,im.width,im.height)]})}
+    else if(f.type.startsWith('video/')){
+      st('Reading video frames…');const v=document.createElement('video');v.muted=true;v.src=URL.createObjectURL(f);
+      await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=no});
+      const blobs=[];for(let i=0;i<4;i++){v.currentTime=Math.max(0,v.duration*(i+.5)/4);await new Promise(r=>v.onseeked=r);blobs.push(await shrink(v,v.videoWidth,v.videoHeight))}
+      URL.revokeObjectURL(v.src);pending.push({name:f.name,kind:'video',blobs});st('Ready');
+    }else if(f.type.startsWith('text/')||/\.(txt|md|csv|json|js|ts|py|kt|java|html|css|c|cpp|ino)$/i.test(f.name)){pending.push({name:f.name,kind:'text',text:(await f.text()).slice(0,20000)})}
+    else st('I can read photos, videos, and text or code files. “'+f.name+'” isn’t supported yet.');
+  }catch(e){st('Couldn’t read “'+f.name+'”.')}
+  renderAtt();
+}
+$('clip').onclick=()=>$('file').click();
+$('file').onchange=async e=>{for(const f of e.target.files)await addFile(f);e.target.value=''};
+
+/* voice out */
+function speak(t,force){
+  const live=$('live').checked;
+  if(!force&&!$('spk').checked&&!live){st('Ready');return}
+  if(!('speechSynthesis' in window)){st('Ready');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/```[\s\S]*?```/g,' code omitted ').replace(/[*`#]/g,'').slice(0,900));
+    u.onstart=()=>st('Speaking…');u.onend=()=>{st('Ready');if(live&&$('live').checked)setTimeout(()=>listen(true),300)};speechSynthesis.speak(u)}catch(e){st('Ready')}
+}
+
+/* chat */
+async function ask(q){
+  q=(q||'').trim();if((!q&&!pending.length)||busy)return;
+  if(!sample||!navigator.onLine)return offlineAsk(q);
+  if(!chat())newChat();
+  const c=chat();busy=true;const files=pending;pending=[];renderAtt();
+  const imgs=files.flatMap(f=>f.blobs||[]);
+  let body=q||'Please look at what I attached and explain it.';
+  for(const f of files){
+    if(f.kind==='text')body+='\n\n[File: '+f.name+']\n'+f.text;
+    else if(f.kind==='video')body+='\n\n[Attached video “'+f.name+'”: '+f.blobs.length+' frames, in order from start to end]';
+    else body+='\n\n[Attached image “'+f.name+'”]';
+  }
+  const show=(q||'(attachment)')+(files.length?'\n📎 '+files.map(f=>f.name).join(', '):'');
+  c.msgs.push({role:'user',text:body,show});
+  if(c.title==='New chat')c.title=(q||files[0].name).slice(0,34);
+  addRow('user',show,imgs.map(b=>URL.createObjectURL(b)));drawList();
+  const sys=MODES[S.mode]+BASE;
+  const msgs=c.msgs.slice(-20).map(m=>({role:m.role,content:m.text}));
+  if(msgs[0].role!=='user')msgs.shift();
+  msgs[0].content=sys+'\n\n'+msgs[0].content;
+  const {row,out}=addRow('assistant','…');st('Thinking…');
+  try{
+    const opts={cache:false,modelTier:'complex',tools:TOOLS,onText:({text})=>{out.innerHTML=md(text);log.scrollTop=log.scrollHeight}};
+    if(imgs.length){let ok=false;try{ok=(await sample.limits()).images}catch(e){}if(ok)opts.images=imgs}
+    const r=await sample(msgs,opts),t=(r.text||'').trim()||'I couldn’t produce an answer. Please try again.';
+    out.innerHTML=md(t);acts(row,t);
+    c.msgs[c.msgs.length-1].text=(q||'(attachment)')+(files.length?'\n[Earlier attachment: '+files.map(f=>f.name).join(', ')+']':'');
+    c.msgs.push({role:'assistant',text:t});save();speak(t);
+  }catch(e){
+    c.msgs.pop();save();row.remove();
+    addRow('assistant',e&&e.code==='not_granted'?'Permission to use the AI was declined.':e&&e.code==='rate_limited'?'Too many requests. Please wait a moment and try again.':'Something went wrong. Please try again.');st('Ready');
+  }
+  busy=false;
+}
+
+/* quiz */
+async function quiz(){
+  const c=chat();
+  if(!sample||busy)return;
+  if(!c||!c.msgs.length){st('Chat about a topic first, then tap Quiz me.');return}
+  busy=true;st('Writing your quiz…');
+  try{
+    const ctx=c.msgs.slice(-8).map(m=>m.role+': '+m.text.slice(0,800)).join('\n');
+    const j=await sample.json('Based on this conversation, write 4 multiple-choice questions that test understanding. Return ONLY JSON like {"questions":[{"q":"","options":["","","",""],"answer":0,"why":""}]} where answer is the index of the correct option.\n\n'+ctx,{cache:false});
+    showQuiz(j.questions||[]);st('Ready');
+  }catch(e){st('Couldn’t make a quiz. Please try again.')}
+  busy=false;
+}
+function showQuiz(qs){
+  const card=document.createElement('div');card.className='quiz';card.innerHTML='<h3>🧠 Quick quiz</h3>';
+  let done=0,score=0;const total=document.createElement('div');total.className='qq';
+  qs.forEach((q,qi)=>{
+    const h=document.createElement('div');h.className='qq';h.textContent=(qi+1)+'. '+q.q;card.appendChild(h);
+    const why=document.createElement('div');why.className='why';why.hidden=true;why.textContent=q.why||'';
+    const opts=(q.options||[]).map((o,oi)=>{const b=document.createElement('button');b.className='qo';b.textContent=o;
+      b.onclick=()=>{if(why.hidden===false)return;why.hidden=false;opts.forEach((x,k)=>{if(k===q.answer)x.classList.add('ok')});if(oi===q.answer)score++;else b.classList.add('bad');
+        if(++done===qs.length){total.textContent='Score: '+score+' / '+qs.length;card.appendChild(total)}};card.appendChild(b);return b});
+    card.appendChild(why);
+  });
+  log.appendChild(card);log.scrollTop=log.scrollHeight;
+}
+
+/* voice in */
+function finish(){const q=buf;buf='';listening=false;mic.classList.remove('on');if(q.trim())ask(q);else st($('live').checked?'Tap the mic to continue':'Ready')}
+async function listen(auto){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(listening){try{dict?await dict.stop():rec&&rec.stop()}catch(e){}return}
+  buf='';
+  if(window.Native&&Native.listen){listening=true;mic.classList.add('on');st('Listening…');Native.listen();return}
+  if(dict){
+    dict.onFinal(({text})=>{buf+=(buf?' ':'')+text});dict.onPartial(({text})=>st('“'+text+'”'));
+    dict.onState(({state})=>{if(state==='idle'&&listening)finish()});
+    try{listening=true;mic.classList.add('on');st('Listening…');await dict.start()}
+    catch(e){listening=false;mic.classList.remove('on');st(auto?'Tap the mic to continue':'Mic unavailable — type instead')}
+    return;
+  }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){st('Voice input isn’t supported here — type instead');return}
+  rec=new SR();rec.lang='en-IN';rec.interimResults=false;
+  rec.onresult=e=>{for(const r of e.results)if(r.isFinal)buf+=r[0].transcript+' '};
+  rec.onend=finish;rec.onerror=()=>{listening=false;mic.classList.remove('on');st('Tap the mic to continue')};
+  try{rec.start();listening=true;mic.classList.add('on');st('Listening…')}catch(e){listening=false}
+}
+
+mic.onclick=()=>listen(false);
+$('send').onclick=()=>{const v=txt.value;txt.value='';txt.style.height='auto';ask(v)};
+txt.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').onclick()}};
+txt.oninput=()=>{txt.style.height='auto';txt.style.height=Math.min(txt.scrollHeight,140)+'px'};
+$('new').onclick=newChat;$('menu').onclick=()=>$('side').classList.toggle('open');
+$('quizbtn').onclick=quiz;$('mode').onchange=e=>{S.mode=e.target.value;save()};
+if(!S.chats.length)newChat();else{if(!chat())S.id=S.chats[0].id;draw()}
+
+/* ===== Cosmos data, tools, offline mode, Live ===== */
+$('hlogo').src=LOGO;$('orb').style.backgroundImage='url('+LOGO+')';
+const G=6.674e-11,J=o=>JSON.stringify(o),num=(n,d=2)=>+(+n).toFixed(d),cap=s=>s[0].toUpperCase()+s.slice(1);
+const PL={mercury:[3.301e23,2439.7,3.70,87.97,.387,1407.6,167],venus:[4.867e24,6051.8,8.87,224.7,.723,5832.5,464],earth:[5.972e24,6371,9.81,365.25,1,24,15],moon:[7.342e22,1737.4,1.62,27.32,0,655.7,-23],mars:[6.417e23,3389.5,3.71,687,1.524,24.6,-65],jupiter:[1.898e27,69911,24.79,4333,5.203,9.9,-110],saturn:[5.683e26,58232,10.44,10759,9.537,10.7,-140],uranus:[8.681e25,25362,8.87,30687,19.19,17.2,-195],neptune:[1.024e26,24622,11.15,60190,30.07,16.1,-200]};
+const bodyOf=n=>{const p=PL[String(n||'').toLowerCase()];if(!p)throw new Error('Unknown body. Try Mercury to Neptune, or Moon.');return p};
+const UN={m:1,km:1e3,mi:1609.344,ft:.3048,au:1.495978707e11,ly:9.4607e15,kg:1,g:1e-3,lb:.45359237,t:1e3,'m/s':1,'km/h':1/3.6,mph:.44704,'km/s':1e3};
+TOOLS.push(
+{name:'planet_info',description:'Physical data for a planet or the Moon: mass, radius, gravity, year, day, temperature, escape velocity.',inputSchema:{type:'object',properties:{name:{type:'string'}},required:['name']},
+ execute:async({name})=>{const [m,r,g,y,a,d,t]=bodyOf(name),o={mass_kg:m,radius_km:r,gravity_ms2:g,orbital_period_days:y,day_length_hours:d,mean_temp_c:t,escape_velocity_kms:num(Math.sqrt(2*G*m/(r*1e3))/1e3)};if(String(name).toLowerCase()!=='moon')o.distance_from_sun_au=a;return J(o)}},
+{name:'orbit_calc',description:'Circular orbit around a planet or the Moon at an altitude in km: speed, period, escape speed.',inputSchema:{type:'object',properties:{body:{type:'string'},altitude_km:{type:'number'}},required:['body','altitude_km']},
+ execute:async({body,altitude_km})=>{const [m,rad]=bodyOf(body),r=(rad+altitude_km)*1e3,mu=G*m,v=Math.sqrt(mu/r);return J({orbital_speed_kms:num(v/1e3),period_minutes:num(2*Math.PI*Math.sqrt(r**3/mu)/60,1),escape_speed_kms:num(v*Math.SQRT2/1e3)})}},
+{name:'rocket_equation',description:'Tsiolkovsky rocket equation: delta-v from specific impulse (s), wet mass and dry mass.',inputSchema:{type:'object',properties:{isp_s:{type:'number'},wet_mass:{type:'number'},dry_mass:{type:'number'}},required:['isp_s','wet_mass','dry_mass']},
+ execute:async({isp_s,wet_mass,dry_mass})=>{if(!(wet_mass>dry_mass&&dry_mass>0&&isp_s>0))throw new Error('Need wet mass > dry mass > 0 and Isp > 0');return J({delta_v_kms:num(isp_s*9.80665*Math.log(wet_mass/dry_mass)/1e3)})}},
+{name:'unit_convert',description:'Convert units: m, km, mi, ft, au, ly, kg, g, lb, t, m/s, km/h, mph, km/s, or temperature c, f, k.',inputSchema:{type:'object',properties:{value:{type:'number'},from:{type:'string'},to:{type:'string'}},required:['value','from','to']},
+ execute:async({value,from,to})=>{from=String(from).toLowerCase();to=String(to).toLowerCase();const T={c:v=>v,f:v=>(v-32)*5/9,k:v=>v-273.15},F={c:v=>v,f:v=>v*9/5+32,k:v=>v+273.15};
+  if(T[from]&&F[to])return num(F[to](T[from](value)),4)+' '+to;if(!UN[from]||!UN[to])throw new Error('Unknown unit');return (+(value*UN[from]/UN[to]).toPrecision(8))+' '+to}},
+{name:'world_time',description:'Current local date and time in any IANA timezone, e.g. Asia/Kolkata or America/New_York.',inputSchema:{type:'object',properties:{timezone:{type:'string'}},required:['timezone']},
+ execute:async({timezone})=>new Date().toLocaleString('en-GB',{timeZone:timezone,dateStyle:'full',timeStyle:'long'})}
+);
+function toolsUI(){
+  const box=$('toolsbody');box.replaceChildren();
+  TOOLS.forEach(t=>{const d=document.createElement('div');d.className='tool';
+    const h=document.createElement('b');h.textContent=t.name.replace(/_/g,' ');d.appendChild(h);
+    const p=document.createElement('div');p.className='why';p.textContent=t.description;d.appendChild(p);
+    const props=(t.inputSchema&&t.inputSchema.properties)||{},ins={};
+    for(const k in props){const i=document.createElement('input');i.className='ti';i.placeholder=k+(props[k].type==='number'?' (number)':'');ins[k]=i;d.appendChild(i)}
+    const out=document.createElement('pre');out.className='tout';
+    const b=document.createElement('button');b.className='sb';b.textContent='Run';
+    b.onclick=async()=>{const a={};for(const k in ins){const v=ins[k].value.trim();a[k]=props[k].type==='number'?parseFloat(v):v}
+      try{let s=await t.execute(a);if(typeof s!=='string')s=J(s);try{s=JSON.stringify(JSON.parse(s),null,1)}catch(e){}out.textContent=s}catch(e){out.textContent='Error: '+e.message}};
+    d.append(b,out);box.appendChild(d)});
+}
+async function offlineReply(q){
+  const l=q.toLowerCase(),all=Object.keys(PL).filter(n=>l.includes(n)),ns=all.filter(n=>n!=='moon').sort((x,y)=>l.indexOf(x)-l.indexOf(y));
+  const run=async(n,a)=>JSON.parse(await TOOLS.find(t=>t.name===n).execute(a));
+  try{
+    if(/transfer|hohmann|mission|delta/.test(l)&&ns.length>=2){const r=await run('hohmann_transfer',{from:ns[0],to:ns[1]});
+      return '**'+cap(ns[0])+' → '+cap(ns[1])+' Hohmann transfer**\n- Departure burn: '+r.departure_dv_kms+' km/s\n- Arrival burn: '+r.arrival_dv_kms+' km/s\n- Flight time: '+r.flight_days+' days\n'+r.note}
+    if(all.length===1){const r=await run('planet_info',{name:all[0]});
+      return '**'+cap(all[0])+'**\n- Gravity: '+r.gravity_ms2+' m/s²\n- Radius: '+r.radius_km+' km\n- Mass: '+r.mass_kg+' kg\n- Year: '+r.orbital_period_days+' days\n- Day: '+r.day_length_hours+' hours\n- Mean temperature: '+r.mean_temp_c+' °C\n- Escape velocity: '+r.escape_velocity_kms+' km/s'+(r.distance_from_sun_au?'\n- Distance from Sun: '+r.distance_from_sun_au+' AU':'')}
+  }catch(e){}
+  return 'I’m in offline mode, so I can’t chat freely. Name a planet (try “Mars”), ask for a transfer (“Earth to Mars transfer”), or open 🛠 Tools for the calculators. Go online and add an AI key (🔑) for full answers.';
+}
+async function offlineAsk(q){
+  if(!q){st('Type a message first. Attachments need the AI (internet).');return}
+  if(!chat())newChat();const c=chat();
+  c.msgs.push({role:'user',text:q,show:q});addRow('user',q);
+  const t=await offlineReply(q);c.msgs.push({role:'assistant',text:t});addRow('assistant',t);
+  if(c.title==='New chat')c.title=q.slice(0,34);save();drawList();speak(t);
+}
+const _st=st;
+$('livebtn').onclick=()=>{$('liveov').hidden=false;$('live').checked=true;listen(false)};
+$('orb').onclick=()=>listen(false);
+$('liveend').onclick=async()=>{$('liveov').hidden=true;$('live').checked=false;try{speechSynthesis.cancel();if(listening)await(dict?dict.stop():rec&&rec.stop())}catch(e){}};
+$('toolbtn').onclick=()=>{toolsUI();$('tools').hidden=false};$('toolsx').onclick=()=>{$('tools').hidden=true};
+if(window.STANDALONE)$('keybtn').hidden=false;
+$('keybtn').onclick=()=>{$('keybox').hidden=false;try{$('keyin').value=localStorage.getItem('nova.key')||''}catch(e){}};
+$('keyx').onclick=()=>{$('keybox').hidden=true};
+$('keysave').onclick=async()=>{try{localStorage.setItem('nova.key',$('keyin').value.trim())}catch(e){}$('keybox').hidden=true;sample=await claude.use('sample');st(sample?'AI ready (needs internet).':'Offline mode')};
+window.__nativeSpeech=(t,fin)=>{if(fin){buf=t;finish()}else st('“'+t+'”')};
+window.__nativeEnd=()=>{if(listening)finish()};
+addEventListener('offline',()=>st('Offline mode · tools and planet data still work'));
+addEventListener('online',()=>st('Back online'));
+</script>
+</body>
+</html>

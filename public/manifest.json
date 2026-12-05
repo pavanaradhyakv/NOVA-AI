@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Nova · Cosmos Space Touch",
+  "short_name": "Nova Cosmos",
+  "description": "Nova intelligent AI workspace with NOVA AI Edge on-device models, 19-language coding & verification, multimodal docs, solar telemetry, and Mission Control live voice for Android mobiles and laptops.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

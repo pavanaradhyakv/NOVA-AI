@@ -1,0 +1,6 @@
+{
+  "name": "Nova · Cosmos Space Touch",
+  "description": "Offline-first cosmic AI assistant with built-in orbital mechanics, solar system telemetry, multi-mode intelligence, calculators, quizzes, and hands-free live voice conversation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

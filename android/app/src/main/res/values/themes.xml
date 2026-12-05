@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NovaCosmos" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nova_bg</item>
+        <item name="android:statusBarColor">@color/nova_bg</item>
+        <item name="android:navigationBarColor">@color/nova_bg</item>
+    </style>
+
+    <style name="Theme.NovaCosmos.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/nova_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimationDuration">350</item>
+        <item name="postSplashScreenTheme">@style/Theme.NovaCosmos</item>
+    </style>
+</resources>

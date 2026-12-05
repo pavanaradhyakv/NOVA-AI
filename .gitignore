@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+coverage/
+apk-export/
+*.zip
+android/app/src/main/assets/www/
+.DS_Store
+*.log
+.env*
+!.env.example
